@@ -1,11 +1,15 @@
 [phases.setup]
+# Usa Node.js 22 (LTS atual e estável)
 nixPkgs = ["nodejs_22"]
 
 [phases.install]
+# Instala as dependências
 cmds = ["npm ci"]
 
 [phases.build]
+# Gera a versão de produção no diretório dist/
 cmds = ["npm run build"]
 
 [start]
-cmd = "npm run start"
+# Serve o build usando o "serve"
+cmd = "npx serve -s dist -l 3000"
